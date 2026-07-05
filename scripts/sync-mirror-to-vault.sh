@@ -92,17 +92,23 @@ if [[ "$DRY_RUN" == true ]]; then
   exit 0
 fi
 
-git -C "$VAULT_ROOT" add "${MP_REL}/index.md" "${MP_REL}/decisions.md" "${MP_REL}/session-log.md" 2>/dev/null
+for f in index.md session-log.md; do
+  [[ -f "$VAULT_ROOT/${MP_REL}/$f" ]] && git -C "$VAULT_ROOT" add "${MP_REL}/$f"
+done
 echo "Staged, scoped to $PROJECT:"
 git -C "$VAULT_ROOT" diff --cached --name-only | sed 's/^/  /'
 echo ""
 
 if [[ "$DO_COMMIT" == true ]]; then
-  git -C "$VAULT_ROOT" commit -q -m "sync($PROJECT): refresh control-plane summaries from mirror
+  if git -C "$VAULT_ROOT" diff --cached --quiet; then
+    echo "Nothing staged for $PROJECT — commit skipped."
+  else
+    git -C "$VAULT_ROOT" commit -q -m "sync($PROJECT): refresh control-plane summaries from mirror
 
-Scoped mirror-to-vault sync: index, decisions, session-log for $PROJECT only.
+Scoped mirror-to-vault sync: index, session-log for $PROJECT only.
 Other in-flight vault changes left untouched."
-  echo "Committed scoped vault update for $PROJECT."
+    echo "Committed scoped vault update for $PROJECT."
+  fi
 else
   echo "Staged but not committed (--no-commit). Review and commit when ready."
 fi
