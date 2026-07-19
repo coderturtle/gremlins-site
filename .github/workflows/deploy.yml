@@ -1,0 +1,95 @@
+name: Deploy
+
+# Content deploys are automated on green checks. Infrastructure changes are NOT here:
+# those go through `terraform plan` and the human-apply gate (see infra/README.md).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gremlins-site-production
+  cancel-in-progress: false
+
+env:
+  AWS_ROLE_ARN: ${{ vars.AWS_ROLE_ARN }}
+  AWS_REGION: ${{ vars.AWS_REGION }}
+  S3_BUCKET: ${{ vars.S3_BUCKET }}
+  CLOUDFRONT_DISTRIBUTION_ID: ${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}
+
+jobs:
+  build:
+    name: Install, check, build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Astro checks
+        run: npm run check
+      - name: Build static site
+        run: npm run build
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: gremlins-site-dist
+          path: dist
+          if-no-files-found: error
+
+  deploy:
+    name: S3 sync + CloudFront invalidation
+    needs: build
+    runs-on: ubuntu-latest
+    environment: production
+    # Skips cleanly until the deploy variables are configured (see infra/README.md).
+    if: ${{ vars.AWS_ROLE_ARN != '' }}
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Download build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: gremlins-site-dist
+          path: dist
+
+      - name: Require deploy variables
+        run: |
+          : "${AWS_ROLE_ARN:?set repo variable AWS_ROLE_ARN}"
+          : "${AWS_REGION:?set repo variable AWS_REGION}"
+          : "${S3_BUCKET:?set repo variable S3_BUCKET}"
+          : "${CLOUDFRONT_DISTRIBUTION_ID:?set repo variable CLOUDFRONT_DISTRIBUTION_ID}"
+
+      - name: Configure AWS credentials by OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ env.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Sync HTML and root assets (no-cache)
+        run: |
+          aws s3 sync ./dist "s3://${S3_BUCKET}/" \
+            --delete \
+            --exclude "_astro/*" \
+            --cache-control "no-cache"
+
+      - name: Sync fingerprinted assets (immutable)
+        run: |
+          aws s3 sync ./dist/_astro "s3://${S3_BUCKET}/_astro/" \
+            --delete \
+            --cache-control "public,max-age=31536000,immutable"
+
+      - name: Create CloudFront invalidation
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id "${CLOUDFRONT_DISTRIBUTION_ID}" \
+            --paths "/*"

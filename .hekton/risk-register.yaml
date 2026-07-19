@@ -12,6 +12,46 @@ risks:
     owner: hekton
     mitigation: "Run governance preflight and end-session review during first material session."
     raised_date: 2026-07-05
-    reviewed_date: 2026-07-05
+    reviewed_date: 2026-07-19
+    links:
+      - "docs/risks.md"
+
+  - id: RISK-0002
+    title: "Internal governance docs publicly served by old GitHub Pages branch-root deploy"
+    category: privacy
+    likelihood: low
+    impact: medium
+    status: closed
+    owner: hekton
+    mitigation: "Invalid: verified 2026-07-19 that GitHub Pages was never enabled (gh api 404). Raised on a mistaken planning-time claim. AWS hosting only syncs dist/, so the exposure cannot arise later."
+    raised_date: 2026-07-19
+    reviewed_date: 2026-07-19
+    links:
+      - "docs/risks.md"
+      - "infra/README.md"
+
+  - id: RISK-0003
+    title: "Site not live until human-only infra steps run (terraform apply, zone id, repo vars)"
+    category: delivery
+    likelihood: high
+    impact: low
+    status: closed
+    owner: hekton
+    mitigation: "By design (human-apply gate). Steps in infra/README.md and docs/walkthroughs/2026-07-19-rebuild-phase-1.md."
+    raised_date: 2026-07-19
+    reviewed_date: 2026-07-19
+    links:
+      - "docs/risks.md"
+
+  - id: RISK-0004
+    title: "Legacy 2020 Hugo site live at gremlins.io on a public S3 website bucket; alias + DNS conflicts block the new terraform apply"
+    category: delivery
+    likelihood: high
+    impact: high
+    status: closed
+    owner: hekton
+    mitigation: "Owner-approved decommission before apply: back up s3://gremlins.io content, disable+delete CloudFront E1RXAKXE7CLEC4, remove old A/AAAA aliases and stale ACM validation CNAMEs, empty+delete the public bucket. Human-gated."
+    raised_date: 2026-07-19
+    reviewed_date: 2026-07-19
     links:
       - "docs/risks.md"

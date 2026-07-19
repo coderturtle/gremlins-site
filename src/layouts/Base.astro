@@ -1,0 +1,46 @@
+---
+// Minimal base layout for Phase 1. The design system (brand tokens, nav,
+// components) lands in Phase 3 after the design checkpoint.
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = 'gremlins.io — a catalog of proven, portable Gremlin workflow definitions.',
+} = Astro.props;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  /* Placeholder styling only — replaced by the token-based design system in Phase 3. */
+  body {
+    margin: 0;
+    font-family:
+      system-ui,
+      -apple-system,
+      'Segoe UI',
+      sans-serif;
+    background: #fbf9f3;
+    color: #0f1113;
+    display: grid;
+    min-height: 100vh;
+    place-items: center;
+  }
+  main {
+    text-align: center;
+    padding: 2rem;
+  }
+</style>
