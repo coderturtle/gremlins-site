@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 ---
 
 <Base title="gremlins.io">
-  <main>
+  <div class="hero">
     <h1 class="sr-only">gremlins.io</h1>
     <img
       src="/assets/gremlins-logo.png"
@@ -13,6 +13,22 @@ import Base from '../layouts/Base.astro';
       style="max-width: min(70vw, 360px); height: auto;"
     />
     <p>Observe. Understand. Control.</p>
-    <p>Proven, portable Gremlin workflow definitions. The catalog opens soon.</p>
-  </main>
+    <p>
+      Proven, portable Gremlin workflow definitions — named, bounded agent
+      workflows you can copy into your own setup. A Gremlin is published here only
+      after 3+ real runs, a portability check, and human sign-off.
+    </p>
+    <p><a href="/gremlins/">Browse the catalog →</a></p>
+  </div>
 </Base>
+
+<style>
+  .hero {
+    text-align: center;
+    padding-top: 2rem;
+  }
+  .hero p {
+    max-width: 34rem;
+    margin-inline: auto;
+  }
+</style>

@@ -13,9 +13,8 @@
 
 ## Next build phases (plan: `~/.claude/plans/splendid-noodling-thompson.md`)
 
-- [ ] Opus checkpoint A — ratify the Gremlin frontmatter schema against `gremlin-model.md`
-- [ ] Owner signal (2026-07-19): **VeilGremlin is intended as the first public Gremlin** — revisit the Phase 4 exemplar choice (Blogger Gremlin as format example vs VeilGremlin as the first real entry) at checkpoint A; check its public-candidate bar status (3+ runs, portable, sign-off) before listing it as `published`
-- [ ] Phase 2 — content collection + catalog/detail pages + stub exemplar
+- [x] Opus checkpoint A — schema ratified 2026-07-19; `coming` status added; Blogger stays EXAMPLE, VeilGremlin announced as `coming` (first-public intent recorded; bar still unmet)
+- [x] Phase 2 — content collection + catalog/detail pages + exemplar + VeilGremlin announcement (2026-07-19)
 - [ ] Opus checkpoint B — design tokens (brand palette) + positioning copy; owner picks brand images from `~/Downloads/gremlins_brand_images_png/`
 - [ ] Phase 3 — design system + brand assets
 - [ ] Phase 4 — launch copy + full genericised Blogger Gremlin exemplar
