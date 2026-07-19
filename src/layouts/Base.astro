@@ -1,6 +1,7 @@
 ---
-// Minimal base layout for Phase 1. The design system (brand tokens, nav,
-// components) lands in Phase 3 after the design checkpoint.
+// Minimal base layout for Phase 1. The full design system (brand tokens, nav,
+// components) lands in Phase 3 after the design checkpoint. Interim brand:
+// approved master mark + favicon promoted 2026-07-19 via brand-signal-lab review.
 interface Props {
   title: string;
   description?: string;
@@ -17,6 +18,7 @@ const {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <link rel="icon" type="image/png" href="/assets/favicon.png" />
     <title>{title}</title>
   </head>
   <body>
@@ -25,7 +27,9 @@ const {
 </html>
 
 <style is:global>
-  /* Placeholder styling only — replaced by the token-based design system in Phase 3. */
+  /* Placeholder styling only — replaced by the token-based design system in Phase 3.
+     Background matches the master mark PNG's baked background (#F7F3E9) so the
+     logo blends seamlessly; ink from design-tokens.md. */
   body {
     margin: 0;
     font-family:
@@ -33,8 +37,8 @@ const {
       -apple-system,
       'Segoe UI',
       sans-serif;
-    background: #fbf9f3;
-    color: #0f1113;
+    background: #f7f3e9;
+    color: #1a1b1e;
     display: grid;
     min-height: 100vh;
     place-items: center;
@@ -42,5 +46,16 @@ const {
   main {
     text-align: center;
     padding: 2rem;
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
   }
 </style>

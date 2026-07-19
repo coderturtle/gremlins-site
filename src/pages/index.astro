@@ -4,7 +4,14 @@ import Base from '../layouts/Base.astro';
 
 <Base title="gremlins.io">
   <main>
-    <h1>gremlins<span style="color:#a6e22e">.io</span></h1>
+    <h1 class="sr-only">gremlins.io</h1>
+    <img
+      src="/assets/gremlins-logo.png"
+      alt="gremlins.io — geometric French bulldog master mark"
+      width="360"
+      height="360"
+      style="max-width: min(70vw, 360px); height: auto;"
+    />
     <p>Observe. Understand. Control.</p>
     <p>Proven, portable Gremlin workflow definitions. The catalog opens soon.</p>
   </main>
