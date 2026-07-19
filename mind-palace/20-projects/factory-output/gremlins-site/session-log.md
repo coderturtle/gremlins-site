@@ -123,6 +123,52 @@ via in-session gate question, approved applying the RED-classified plan.
   Actions deploy end-to-end).
 - Then: Opus checkpoint A (schema ratification) → Phase 2.
 
+## 2026-07-19 - Phase 1 landed: PRs #1/#2 merged, Actions deploy green
+
+Owner approved commit + both merges in-session. The git-guardrail hook (correctly)
+blocked direct commits to main, so work went through agent branches per
+`.rules/git-contract.md`.
+
+- PR #1 (`agent/claude/rebuild-phase-1`, squash-merged): the full Phase 1 rebuild.
+- First end-to-end Actions deploy failed at the fingerprinted-assets step —
+  `dist/_astro` doesn't exist for the placeholder site (no bundled CSS/JS yet).
+  OIDC auth, HTML sync, and build all succeeded.
+- PR #2 (`agent/claude/fix-deploy-astro-guard`, squash-merged): guards the `_astro`
+  sync to skip cleanly when absent. Re-run green (run 29696606845). Site 200.
+- Note for later: Actions warns Node 20 is deprecated on runners; our workflows use
+  Node 22 for npm — warning comes from the actions' own runtimes, no action needed.
+
+Phase 1 is complete. Next: Opus checkpoint A (schema ratification) → Phase 2.
+
+## 2026-07-19 - Brand review + asset promotion (master mark, VeilGremlin)
+
+Located the formal brand review: `labs/brand-signal-lab` capsule `projects/gremlins.io`
+(brand-critique workflow, logo-refresh checklist, design tokens ink/bone/brass —
+NOT the identity board, which belonged to the 11-image batch that failed review
+2026-07-05 for collar+tag/no-eye-patch/soft-shading, one board also fabricating
+CNCF/K8s partner logos, rejected outright).
+
+- Critiqued `~/Downloads/gremlins-logo.png` (the original flat candidate): failed on
+  double mischief tell (ear notch + unsanctioned lightning bolt), off-palette pink/grey,
+  over-drawn muzzle, swap-test weakness — but survived on no-collar, silhouette, expression.
+- Produced two generation prompts in the capsule's format (master-mark revision;
+  VeilGremlin family member: veil-over-card prop, hallmark arc-over-dot, proposed
+  violet #6B5B8A). Flagged capsule inconsistency: Entry 1 prompt wants notch AND
+  eye-patch; logo-refresh checklist demands exactly one — prompts written notch-only.
+- Owner generated candidates; review PASSED both (first to clear the checklist).
+  VeilGremlin regenerated once to put a visible card under the veil (closed the
+  "groomer's towel" swap-test gap).
+- Owner (as human gate) approved promotion: hi-res canon in `assets/`, 640px web
+  copies + 64px interim head-crop favicon in `public/assets/`, placeholder page now
+  shows the master mark (page bg matched to the PNG's baked #F7F3E9), sr-only h1
+  retained. Proper solid-silhouette favicon + og-image deferred to Phase 3.
+- Owner decision recorded: VeilGremlin intended as the first public Gremlin —
+  exemplar choice revisited at checkpoint A (see next-actions).
+
+### Validation
+
+- Build green; assets present in `dist/assets/`; favicon crop verified legible at 64px.
+
 ### Validation
 
 - `npm run build` green (2 pages); `terraform fmt -check` + `terraform validate` pass
