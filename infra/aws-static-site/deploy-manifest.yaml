@@ -1,0 +1,57 @@
+# Deployment manifest — Infrastructure Gremlin input (Agentic Infra Lab pattern).
+# The gremlin reads this, generates/validates the IaC, runs `terraform plan`,
+# classifies blast radius, and STOPS at the human-apply gate. The human applies.
+#
+# See: ~/Development/hekton/labs/agentic-infra-lab/workflows/provision-infra-from-manifest.md
+
+project: gremlins-site
+classification: factory-output
+intent: "Host gremlins.io — the public catalog of proven, portable Gremlin workflow definitions — as a static site."
+
+pattern: blog-factory/aws-static-site   # private S3 + CloudFront + OAC + ACM + Route53
+
+deployment:
+  provider: aws
+  region: eu-west-2                      # S3 + general resources
+  acm_region: us-east-1                  # CloudFront requires the cert in us-east-1
+  domains:
+    primary: gremlins.io
+    aliases:
+      - www.gremlins.io
+  dns:
+    managed_in_route53: true
+    # Hosted zone for gremlins.io (verified 2026-07-19 via list-hosted-zones).
+    hosted_zone_id: Z63GZYRBNWZND
+    create_records: true
+  tls:
+    create_acm_certificate: true
+    validation: dns
+  cdn:
+    price_class: PriceClass_100          # NA + EU edge locations (cost-aware)
+    default_root_object: index.html
+    spa_fallback: false                  # static multi-page site, real 404
+
+guardrails:
+  no_public_buckets: true                # S3 stays private; CloudFront OAC only
+  blast_radius_ceiling: AMBER            # anything RED requires explicit re-approval
+  cost_awareness: true
+  apply_authority: human-only            # the gremlin never applies
+
+# Filled in by the human after the gate, for the audit trail:
+approval:
+  plan_reviewed_by: "agent (Infrastructure Gremlin: terraform plan + classify, 2026-07-19); owner approved apply in-session"
+  plan_classification: "RED"             # GREEN | AMBER | RED (from plan-summary.sh)
+  plan_note: >-
+    Plan is 16 create, 0 change, 0 destroy. RED matches the agentic-tekton precedent false
+    positives: aws_s3_bucket_ownership_controls and aws_cloudfront_function are not in the
+    lab's static-site allowlist but are benign (BucketOwnerEnforced; directory-index rewrite),
+    and the denylisted aws_iam_role/policy is the proven GitHub-OIDC deploy role pattern,
+    scoped to coderturtle/gremlins-site with three narrow permissions. No destructive or
+    out-of-pattern actions.
+  approved_date: "2026-07-19"
+  applied_by: "agent, at explicit human direction (terraform apply)"
+  deploy_note: >-
+    Pre-apply decommission (owner-approved, no backup wanted — code in GitHub): legacy 2020
+    Hugo site removed — CloudFront E1RXAKXE7CLEC4 disabled+deleted, public S3 website bucket
+    gremlins.io emptied+deleted, 6 legacy Route53 records (A/AAAA apex+www, 2 ACM validation
+    CNAMEs) deleted, old ACM cert 32fcf8f6 deleted.

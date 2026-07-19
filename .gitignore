@@ -11,3 +11,15 @@ dist/
 build/
 *.bak.*
 .project-setup/
+.astro/
+
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+tfplan
+*.tfplan
+tfplan.json
+*.tfplan.json

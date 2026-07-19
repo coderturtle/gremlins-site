@@ -1,0 +1,14 @@
+# Copy to terraform.tfvars and fill in. Real .tfvars is gitignored.
+project_name = "gremlins-site"
+aws_region   = "eu-west-2"
+
+# Must be globally unique. Suggestion: gremlins-site-static-<short-random>.
+bucket_name = "gremlins-site-static-CHANGEME"
+
+domain_name = "gremlins.io"
+aliases     = ["www.gremlins.io"]
+
+# Route53 hosted zone for gremlins.io — must exist before apply.
+hosted_zone_id = "CHANGEME"
+
+price_class = "PriceClass_100"
