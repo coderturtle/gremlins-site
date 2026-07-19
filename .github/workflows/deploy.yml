@@ -83,10 +83,15 @@ jobs:
             --cache-control "no-cache"
 
       - name: Sync fingerprinted assets (immutable)
+        # dist/_astro only exists once the site has bundled CSS/JS; skip cleanly until then.
         run: |
-          aws s3 sync ./dist/_astro "s3://${S3_BUCKET}/_astro/" \
-            --delete \
-            --cache-control "public,max-age=31536000,immutable"
+          if [ -d ./dist/_astro ]; then
+            aws s3 sync ./dist/_astro "s3://${S3_BUCKET}/_astro/" \
+              --delete \
+              --cache-control "public,max-age=31536000,immutable"
+          else
+            echo "No dist/_astro directory — skipping fingerprinted-asset sync."
+          fi
 
       - name: Create CloudFront invalidation
         run: |
