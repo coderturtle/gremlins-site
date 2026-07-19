@@ -24,7 +24,13 @@ version: ""
 
 ## Current Status
 
-Active — scaffolded 2026-07-05
+Active — **live at https://gremlins.io** (2026-07-19): full rebuild shipped in one
+day — AWS static-site stack (legacy 2020 Hugo site decommissioned), Astro + typed
+Gremlin content model (human-gate rule build-enforced), brand marks passed the
+brand-signal-lab critique, design tokens WCAG-verified, catalog carrying Blogger
+(EXAMPLE) + VeilGremlin (COMING — intended first public Gremlin). Nothing
+`published` yet, by design, until a Gremlin clears the bar. Next: define the
+extraction mechanism (see repo `docs/next-actions.md`).
 
 ## Project Notes
 
