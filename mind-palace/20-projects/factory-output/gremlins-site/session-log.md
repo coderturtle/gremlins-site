@@ -193,6 +193,27 @@ honestly as the intended first public Gremlin; Blogger stays the format EXAMPLE.
   removing `human_gates` from blogger.md fails the build with the enforced message;
   reverted and green.
 
+## 2026-07-19 - Checkpoint B + Phases 3-5: design system, copy, SEO/polish
+
+Checkpoint B resolved inline: token palette (ink/paper/bone/brass/violet) with
+**machine-verified WCAG contrast** — ink/paper 15.5:1, ink/bone 13.9:1, ink-on-brass
+6.6:1, paper-on-violet 5.43:1 (closes the pending violet check), muted/paper 5.1:1,
+all AA; brass-as-text 2.35:1 FAILS → brass locked to decorative use. Light mode only
+(deferred dark); ui-monospace tech type; zero webfonts.
+
+- Phase 3: `src/styles/tokens.css` + `global.css` (no hex outside tokens — grep-verified),
+  Base layout with canonical/og/twitter meta + aria-current nav, spec-compliant
+  solid-ink silhouette `favicon.svg` (hand-authored geometric derivation, visually
+  verified via Quick Look render), 1200x630 og-image on brand paper (290KB),
+  apple-touch icon.
+- Phase 4: home gains featured catalog entries (Blogger EXAMPLE, VeilGremlin COMING);
+  og descriptions carry the status prefix ("Format example — ", "Coming — ").
+- Phase 5: @astrojs/sitemap + robots.txt + RSS feed of the collection; linkinator on
+  dist — only "broken" link is the og-image absolute URL that ships in the same PR
+  (resolves on deploy; re-verified after). RISK-0005 recorded (example/coming
+  mistaken for published; badge+banner mitigation). next-actions reset to post-launch
+  backlog.
+
 ### Validation
 
 - `npm run build` green (2 pages); `terraform fmt -check` + `terraform validate` pass

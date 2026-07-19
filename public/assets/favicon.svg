@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- gremlins.io favicon — solid-ink ears + skull-dome silhouette only, per the
+       logo-refresh.md favicon rule. Geometric derivation of the master mark:
+       two angular bat ears (right ear carries the notch) on a domed skull. -->
+  <path fill="#1A1B1E" d="
+    M14 2 L28 12 L26 26 L10 22 Z
+    M50 2 L36 12 L38 26 L47 23.7 L46 18 L52 16.5 Z
+    M18 24 L46 24 L56 34 L54 50 Q44 62 32 62 Q20 62 10 50 L8 34 Z" />
+</svg>

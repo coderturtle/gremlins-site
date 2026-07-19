@@ -1,7 +1,8 @@
 ---
-// Minimal base layout — Phase 2. Interim styling only; the token-based design
-// system lands in Phase 3. Background matches the master mark PNG's baked
-// background (#F7F3E9); ink per brand-signal-lab design tokens.
+// gremlins.io base layout — Phase 3 design system. All colors via tokens.css.
+import '../styles/tokens.css';
+import '../styles/global.css';
+
 interface Props {
   title: string;
   description?: string;
@@ -11,6 +12,15 @@ const {
   title,
   description = 'gremlins.io — a catalog of proven, portable Gremlin workflow definitions.',
 } = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL('/assets/og-image.png', Astro.site);
+const current = Astro.url.pathname;
+const navItems = [
+  { href: '/gremlins/', label: 'Gremlins' },
+  { href: '/model/', label: 'The Model' },
+  { href: '/about/', label: 'About' },
+];
 ---
 
 <html lang="en">
@@ -18,141 +28,41 @@ const {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
     <link rel="icon" type="image/png" href="/assets/favicon.png" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="gremlins.io" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
     <title>{title}</title>
   </head>
   <body>
-    <header>
+    <header class="site">
       <a class="mark" href="/"
         ><img src="/assets/favicon.png" alt="" width="28" height="28" /> gremlins<span
           class="io">.io</span
         ></a
       >
       <nav>
-        <a href="/gremlins/">Gremlins</a>
-        <a href="/model/">The Model</a>
-        <a href="/about/">About</a>
+        {
+          navItems.map((item) => (
+            <a href={item.href} aria-current={current.startsWith(item.href) ? 'page' : undefined}>
+              {item.label}
+            </a>
+          ))
+        }
       </nav>
     </header>
     <main>
       <slot />
     </main>
-    <footer>
+    <footer class="site">
       <p>Observe. Understand. Control.</p>
     </footer>
   </body>
 </html>
-
-<style is:global>
-  body {
-    margin: 0;
-    font-family:
-      system-ui,
-      -apple-system,
-      'Segoe UI',
-      sans-serif;
-    background: #f7f3e9;
-    color: #1a1b1e;
-    line-height: 1.6;
-  }
-  header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    max-width: 760px;
-    margin: 0 auto;
-    padding: 1rem 1.25rem;
-  }
-  header .mark {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-weight: 700;
-    text-decoration: none;
-    color: #1a1b1e;
-  }
-  header .io {
-    color: #c29b3c;
-  }
-  header nav {
-    display: flex;
-    gap: 1rem;
-  }
-  header nav a {
-    color: #1a1b1e;
-    text-decoration: none;
-    border-bottom: 2px solid transparent;
-  }
-  header nav a:hover {
-    border-bottom-color: #c29b3c;
-  }
-  main {
-    max-width: 760px;
-    margin: 0 auto;
-    padding: 1rem 1.25rem 3rem;
-  }
-  footer {
-    max-width: 760px;
-    margin: 0 auto;
-    padding: 1rem 1.25rem 2rem;
-    color: #6b675f;
-    font-size: 0.9rem;
-  }
-  a {
-    color: inherit;
-  }
-  table {
-    border-collapse: collapse;
-    width: 100%;
-    font-size: 0.95rem;
-  }
-  th,
-  td {
-    text-align: left;
-    padding: 0.5rem 0.6rem;
-    border-bottom: 1px solid #dcd5c6;
-    vertical-align: top;
-  }
-  code,
-  pre {
-    background: #efe9db;
-    border-radius: 4px;
-  }
-  pre {
-    padding: 1rem;
-    overflow-x: auto;
-  }
-  .badge {
-    display: inline-block;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    padding: 0.15rem 0.5rem;
-    border-radius: 3px;
-    vertical-align: middle;
-  }
-  .badge.example {
-    background: #c29b3c;
-    color: #1a1b1e;
-  }
-  .badge.coming {
-    background: #6b5b8a;
-    color: #f7f3e9;
-  }
-  .badge.published {
-    background: #1a1b1e;
-    color: #f7f3e9;
-  }
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-  }
-</style>
