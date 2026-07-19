@@ -20,6 +20,24 @@ import Base from '../layouts/Base.astro';
     </p>
     <p><a href="/gremlins/">Browse the catalog →</a></p>
   </div>
+
+  <section class="featured">
+    <h2>In the catalog</h2>
+    <ul>
+      <li>
+        <a href="/gremlins/blogger/"
+          ><strong>Blogger Gremlin</strong> <span class="badge example">example</span></a
+        > — the format demonstration: a full seven-agent definition with handoff
+        contracts and a copyable source block.
+      </li>
+      <li>
+        <a href="/gremlins/veilgremlin/"
+          ><strong>VeilGremlin</strong> <span class="badge coming">coming</span></a
+        > — the intended first public Gremlin: a local-first privacy shield,
+        announced while it works toward the bar.
+      </li>
+    </ul>
+  </section>
 </Base>
 
 <style>
@@ -30,5 +48,11 @@ import Base from '../layouts/Base.astro';
   .hero p {
     max-width: 34rem;
     margin-inline: auto;
+  }
+  .featured {
+    margin-top: 3rem;
+  }
+  .featured li {
+    margin-bottom: 0.75rem;
   }
 </style>

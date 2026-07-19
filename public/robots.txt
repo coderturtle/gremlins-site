@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gremlins.io/sitemap-index.xml

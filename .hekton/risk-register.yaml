@@ -55,3 +55,16 @@ risks:
     reviewed_date: 2026-07-19
     links:
       - "docs/risks.md"
+
+  - id: RISK-0005
+    title: "Visitors mistake EXAMPLE/COMING catalog entries for published, bar-cleared patterns"
+    category: reputation
+    likelihood: medium
+    impact: medium
+    status: open
+    owner: hekton
+    mitigation: "Status badges on card/detail/og description, notice banners on detail pages, bar stated on catalog; published badge reserved by schema."
+    raised_date: 2026-07-19
+    reviewed_date: 2026-07-19
+    links:
+      - "docs/risks.md"
