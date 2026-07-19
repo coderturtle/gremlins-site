@@ -23,10 +23,14 @@ versions later ("products later").
 ## What we have built so far
 
 - Scaffolded 2026-07-05 — repo and vault control plane created.
-- 2026-07-19 — positioning settled, old "Vault Split Live" site scrapped, 5-phase
-  rebuild plan agreed. Phase 1 done: Astro scaffold (placeholder home + 404), AWS
-  hosting terraform (private S3 + CloudFront + Route53, human-apply gate, not yet
-  applied), CI/deploy GitHub Actions (deploy skips until infra exists).
+- 2026-07-19 — the full rebuild, all five phases in one day. **The site is live at
+  https://gremlins.io**: AWS stack applied (legacy 2020 Hugo site decommissioned
+  first), typed Gremlin content model with the build-enforced human-gate rule,
+  brand marks that passed the formal brand-signal-lab critique (master mark on the
+  home page, VeilGremlin staged), design tokens with machine-verified contrast,
+  catalog with Blogger (EXAMPLE) and VeilGremlin (COMING) entries, model/about
+  pages, sitemap/RSS/robots, zero broken links. Deploys run automatically on merge
+  to main via GitHub Actions OIDC.
 
 ## How the pieces fit together
 
@@ -52,16 +56,18 @@ family, with room for backend demos later.
 
 ## Current confidence level
 
-Medium — positioning and stack are decided and scaffolded green (build + terraform
-validate); nothing is live yet and the human infra steps remain.
+High — site is live, deploy pipeline proven end-to-end, schema enforced at build
+time, brand assets passed the formal critique. The honest gap is content: nothing
+is `published` yet, by design, until a Gremlin clears the bar.
 
 ## Open questions
 
-- Does the gremlins.io Route53 hosted zone exist yet?
+- The extraction mechanism: how a `public-candidate` definition becomes `published`
+  (deferred in gremlin-model.md; VeilGremlin is queued behind it).
 - Track-or-fork for published vs private Gremlin definitions (deferred).
 
 ## Next recommended session
 
-Owner runs the infra steps (tfvars → plan → apply → repo variables → disable GitHub
-Pages → push). Then Opus checkpoint A: ratify the Gremlin frontmatter schema against
-`gremlin-model.md`, and start Phase 2 (content collection + catalog pages).
+Work the post-launch backlog in `docs/next-actions.md` — first item: define the
+extraction mechanism, since VeilGremlin (announced as `coming`) needs it to become
+the first `published` Gremlin.
