@@ -169,6 +169,30 @@ CNCF/K8s partner logos, rejected outright).
 
 - Build green; assets present in `dist/assets/`; favicon crop verified legible at 64px.
 
+## 2026-07-19 - Checkpoint A + Phase 2: content model + generated pages
+
+Checkpoint A (schema ratification) resolved inline: enums match `gremlin-model.md`,
+contracts free-text, `human_gates` min-1 enforced in Zod, type C requires `composes`.
+Added `coming` status (announcement, workflow fields optional) so VeilGremlin appears
+honestly as the intended first public Gremlin; Blogger stays the format EXAMPLE.
+
+### Changed Files
+
+- New: `src/content.config.ts` (typed collection schema), `src/content/gremlins/`
+  (`blogger.md` example with full 7-agent roster + copyable definition source,
+  `veilgremlin.md` coming entry, `_TEMPLATE.md` excluded from collection),
+  `src/pages/gremlins/index.astro` (catalog cards + badges + bar copy),
+  `src/pages/gremlins/[slug].astro` (roster/handoffs/gates/completion + body),
+  `src/pages/model.astro`, `src/pages/about.astro`
+- Modified: `src/layouts/Base.astro` (header nav with mark, footer, badge styles,
+  interim ink/bone/brass styling), `src/pages/index.astro` (hero + catalog link)
+
+### Validation
+
+- `astro check` 0 errors; build green (6 routes). Deliberate-break test passed:
+  removing `human_gates` from blogger.md fails the build with the enforced message;
+  reverted and green.
+
 ### Validation
 
 - `npm run build` green (2 pages); `terraform fmt -check` + `terraform validate` pass

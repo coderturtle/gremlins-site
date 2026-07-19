@@ -1,0 +1,80 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+const order = { published: 0, coming: 1, example: 2 } as const;
+const gremlins = (await getCollection('gremlins')).sort(
+  (a, b) => order[a.data.status] - order[b.data.status] || a.data.name.localeCompare(b.data.name)
+);
+const published = gremlins.filter((g) => g.data.status === 'published');
+---
+
+<Base title="Gremlins — gremlins.io" description="The catalog of Gremlin workflow definitions.">
+  <h1>Gremlins</h1>
+  <p>
+    The catalog opens as Gremlins clear the bar: <strong>3+ real runs, portable,
+    human sign-off</strong>.
+    {published.length === 0 && 'None has cleared it yet — what you see below is honest about that.'}
+  </p>
+
+  <ul class="cards">
+    {
+      gremlins.map((g) => (
+        <li>
+          <a href={`/gremlins/${g.data.slug}/`}>
+            {g.data.image && (
+              <img src={g.data.image} alt="" width="72" height="72" loading="lazy" />
+            )}
+            <div>
+              <h2>
+                {g.data.name} <span class={`badge ${g.data.status}`}>{g.data.status}</span>
+              </h2>
+              <p>{g.data.tagline}</p>
+              <p class="meta">
+                Type {g.data.type} · {g.data.maturity}
+                {g.data.tags.length > 0 && <> · {g.data.tags.join(', ')}</>}
+              </p>
+            </div>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</Base>
+
+<style>
+  .cards {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+  .cards a {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    text-decoration: none;
+    border: 1px solid #dcd5c6;
+    border-radius: 8px;
+    padding: 1rem;
+    background: #fbf8f0;
+  }
+  .cards a:hover {
+    border-color: #c29b3c;
+  }
+  .cards img {
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+  .cards h2 {
+    margin: 0 0 0.25rem;
+    font-size: 1.15rem;
+  }
+  .cards p {
+    margin: 0.25rem 0;
+  }
+  .meta {
+    color: #6b675f;
+    font-size: 0.85rem;
+  }
+</style>

@@ -1,7 +1,7 @@
 ---
-// Minimal base layout for Phase 1. The full design system (brand tokens, nav,
-// components) lands in Phase 3 after the design checkpoint. Interim brand:
-// approved master mark + favicon promoted 2026-07-19 via brand-signal-lab review.
+// Minimal base layout — Phase 2. Interim styling only; the token-based design
+// system lands in Phase 3. Background matches the master mark PNG's baked
+// background (#F7F3E9); ink per brand-signal-lab design tokens.
 interface Props {
   title: string;
   description?: string;
@@ -22,14 +22,28 @@ const {
     <title>{title}</title>
   </head>
   <body>
-    <slot />
+    <header>
+      <a class="mark" href="/"
+        ><img src="/assets/favicon.png" alt="" width="28" height="28" /> gremlins<span
+          class="io">.io</span
+        ></a
+      >
+      <nav>
+        <a href="/gremlins/">Gremlins</a>
+        <a href="/model/">The Model</a>
+        <a href="/about/">About</a>
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer>
+      <p>Observe. Understand. Control.</p>
+    </footer>
   </body>
 </html>
 
 <style is:global>
-  /* Placeholder styling only — replaced by the token-based design system in Phase 3.
-     Background matches the master mark PNG's baked background (#F7F3E9) so the
-     logo blends seamlessly; ink from design-tokens.md. */
   body {
     margin: 0;
     font-family:
@@ -39,13 +53,96 @@ const {
       sans-serif;
     background: #f7f3e9;
     color: #1a1b1e;
-    display: grid;
-    min-height: 100vh;
-    place-items: center;
+    line-height: 1.6;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 1rem 1.25rem;
+  }
+  header .mark {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: #1a1b1e;
+  }
+  header .io {
+    color: #c29b3c;
+  }
+  header nav {
+    display: flex;
+    gap: 1rem;
+  }
+  header nav a {
+    color: #1a1b1e;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+  }
+  header nav a:hover {
+    border-bottom-color: #c29b3c;
   }
   main {
-    text-align: center;
-    padding: 2rem;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 1rem 1.25rem 3rem;
+  }
+  footer {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 1rem 1.25rem 2rem;
+    color: #6b675f;
+    font-size: 0.9rem;
+  }
+  a {
+    color: inherit;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.95rem;
+  }
+  th,
+  td {
+    text-align: left;
+    padding: 0.5rem 0.6rem;
+    border-bottom: 1px solid #dcd5c6;
+    vertical-align: top;
+  }
+  code,
+  pre {
+    background: #efe9db;
+    border-radius: 4px;
+  }
+  pre {
+    padding: 1rem;
+    overflow-x: auto;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 0.15rem 0.5rem;
+    border-radius: 3px;
+    vertical-align: middle;
+  }
+  .badge.example {
+    background: #c29b3c;
+    color: #1a1b1e;
+  }
+  .badge.coming {
+    background: #6b5b8a;
+    color: #f7f3e9;
+  }
+  .badge.published {
+    background: #1a1b1e;
+    color: #f7f3e9;
   }
   .sr-only {
     position: absolute;

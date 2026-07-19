@@ -1,0 +1,131 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const gremlins = await getCollection('gremlins');
+  return gremlins.map((g) => ({ params: { slug: g.data.slug }, props: { g } }));
+}
+
+const { g } = Astro.props;
+const { Content } = await render(g);
+const d = g.data;
+---
+
+<Base title={`${d.name} — gremlins.io`} description={d.tagline}>
+  <p><a href="/gremlins/">← All Gremlins</a></p>
+  <h1>{d.name} <span class={`badge ${d.status}`}>{d.status}</span></h1>
+  <p class="tagline">{d.tagline}</p>
+  <p class="meta">Type {d.type} · maturity {d.maturity} · updated {d.updated.toISOString().slice(0, 10)}</p>
+
+  {
+    d.status === 'example' && (
+      <p class="notice">
+        This is a <strong>format example</strong> showing what a published Gremlin
+        definition looks like — it is not a claimed published pattern.
+      </p>
+    )
+  }
+  {
+    d.status === 'coming' && (
+      <p class="notice">
+        Announced, not published — this Gremlin has not yet cleared the
+        public-candidate bar (3+ real runs, portable, human sign-off).
+      </p>
+    )
+  }
+
+  {d.image && <img src={d.image} alt={`${d.name} mark`} width="200" height="200" />}
+
+  {d.artifact && <p><strong>Produces:</strong> {d.artifact}</p>}
+
+  {
+    d.agents && d.agents.length > 0 && (
+      <>
+        <h2>Roster</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Role</th>
+              <th>Purpose</th>
+              <th>Input</th>
+              <th>Output</th>
+            </tr>
+          </thead>
+          <tbody>
+            {d.agents.map((a) => (
+              <tr>
+                <td>{a.role}</td>
+                <td>{a.purpose}</td>
+                <td>{a.input}</td>
+                <td>{a.output}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </>
+    )
+  }
+
+  {
+    d.handoffs.length > 0 && (
+      <>
+        <h2>Handoff contracts</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>From → To</th>
+              <th>Contract</th>
+            </tr>
+          </thead>
+          <tbody>
+            {d.handoffs.map((h) => (
+              <tr>
+                <td>
+                  {h.from} → {h.to}
+                </td>
+                <td>{h.contract}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </>
+    )
+  }
+
+  {
+    d.completion && (
+      <>
+        <h2>Completion</h2>
+        <p>{d.completion}</p>
+      </>
+    )
+  }
+
+  {
+    d.human_gates && d.human_gates.length > 0 && (
+      <>
+        <h2>Human gates</h2>
+        <ul>{d.human_gates.map((gate) => <li>{gate}</li>)}</ul>
+      </>
+    )
+  }
+
+  <Content />
+</Base>
+
+<style>
+  .tagline {
+    font-size: 1.1rem;
+  }
+  .meta {
+    color: #6b675f;
+    font-size: 0.85rem;
+  }
+  .notice {
+    border: 1px solid #c29b3c;
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    background: #f3ead2;
+  }
+</style>
