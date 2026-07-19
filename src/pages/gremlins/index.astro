@@ -54,13 +54,13 @@ const published = gremlins.filter((g) => g.data.status === 'published');
     gap: 1rem;
     align-items: flex-start;
     text-decoration: none;
-    border: 1px solid #dcd5c6;
+    border: 1px solid var(--line);
     border-radius: 8px;
     padding: 1rem;
-    background: #fbf8f0;
+    background: var(--surface);
   }
   .cards a:hover {
-    border-color: #c29b3c;
+    border-color: var(--accent);
   }
   .cards img {
     border-radius: 6px;
@@ -72,9 +72,5 @@ const published = gremlins.filter((g) => g.data.status === 'published');
   }
   .cards p {
     margin: 0.25rem 0;
-  }
-  .meta {
-    color: #6b675f;
-    font-size: 0.85rem;
   }
 </style>

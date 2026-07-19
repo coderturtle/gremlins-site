@@ -1,0 +1,156 @@
+/* gremlins.io global styles — Phase 3. Colors come from tokens.css only. */
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-tech);
+  letter-spacing: -0.01em;
+}
+
+header.site {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 1rem 1.25rem;
+}
+header.site .mark {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-tech);
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--text);
+}
+header.site .io {
+  color: var(--accent);
+}
+header.site nav {
+  display: flex;
+  gap: 1rem;
+}
+header.site nav a {
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+header.site nav a:hover,
+header.site nav a[aria-current='page'] {
+  border-bottom-color: var(--accent);
+}
+
+main {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 1rem 1.25rem 3rem;
+}
+
+footer.site {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 1rem 1.25rem 2rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-family: var(--font-tech);
+}
+
+a {
+  color: inherit;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.95rem;
+}
+th,
+td {
+  text-align: left;
+  padding: 0.5rem 0.6rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+th {
+  font-family: var(--font-tech);
+  font-size: 0.85rem;
+}
+
+code,
+pre {
+  background: var(--bone);
+  border-radius: var(--radius);
+  font-family: var(--font-tech);
+}
+pre {
+  padding: 1rem;
+  overflow-x: auto;
+  font-size: 0.85rem;
+}
+
+.badge {
+  display: inline-block;
+  font-family: var(--font-tech);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.5rem;
+  border-radius: 3px;
+  vertical-align: middle;
+}
+.badge.example {
+  background: var(--brass);
+  color: var(--ink);
+}
+.badge.coming {
+  background: var(--violet);
+  color: var(--paper);
+}
+.badge.published {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.notice {
+  border: 1px solid var(--brass);
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+  background: var(--bone);
+}
+
+.meta {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-family: var(--font-tech);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 480px) {
+  header.site {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+}

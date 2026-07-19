@@ -1,0 +1,36 @@
+/* gremlins.io design tokens — checkpoint B, 2026-07-19.
+   Source palette: brand-signal-lab projects/gremlins.io/design-tokens.md
+   (ink/bone/brass canon) + this repo's promoted master mark.
+   All colors used anywhere on the site live here — nowhere else.
+
+   WCAG AA verified 2026-07-19 (ratios in docs/session-log.md):
+   ink/paper 15.5, ink/bone 13.9, ink-on-brass 6.6, paper-on-violet 5.4,
+   muted/paper 5.1 — all pass. brass-as-text on paper FAILS (2.35): brass is
+   decorative/accent only, never body text. */
+
+:root {
+  /* palette */
+  --ink: #1a1b1e; /* text, linework, dark surfaces */
+  --paper: #f7f3e9; /* page background — matches the master mark PNG's baked bg */
+  --bone: #ede6da; /* secondary surface (canonical "workshop paper") */
+  --surface: #fbf8f0; /* cards */
+  --line: #dcd5c6; /* hairlines, borders */
+  --muted: #6b675f; /* secondary text */
+  --brass: #c29b3c; /* sole brand accent — sparing, decorative only */
+  --violet: #6b5b8a; /* VeilGremlin / "coming" accent (WCAG-verified w/ paper text) */
+
+  /* semantic */
+  --bg: var(--paper);
+  --text: var(--ink);
+  --accent: var(--brass);
+
+  /* type */
+  --font-body:
+    system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-tech:
+    ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* scale */
+  --measure: 760px;
+  --radius: 6px;
+}
