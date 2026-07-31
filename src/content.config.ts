@@ -1,7 +1,7 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
-// Gremlin definition schema — ratified against ~/hekton/agents/gremlin-model.md
+// Gremlin definition schema — ratified against <hekton-machinery>/agents/gremlin-model.md
 // (checkpoint A, 2026-07-19). One markdown file per Gremlin; slug is pinned in
 // frontmatter, never filename-derived, so URLs survive file reorganisation.
 //

@@ -2,7 +2,7 @@
 # The gremlin reads this, generates/validates the IaC, runs `terraform plan`,
 # classifies blast radius, and STOPS at the human-apply gate. The human applies.
 #
-# See: ~/Development/hekton/labs/agentic-infra-lab/workflows/provision-infra-from-manifest.md
+# See: <hekton>/labs/agentic-infra-lab/workflows/provision-infra-from-manifest.md
 
 project: gremlins-site
 classification: factory-output
