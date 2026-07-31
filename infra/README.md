@@ -31,7 +31,7 @@ terraform init
 
 # Plan, then summarise + classify with the Infrastructure Gremlin:
 terraform plan -out tfplan
-~/Development/hekton/labs/agentic-infra-lab/scripts/plan-summary.sh --chdir .
+<hekton>/labs/agentic-infra-lab/scripts/plan-summary.sh --chdir .
 
 # Review the GREEN/AMBER/RED classification + Well-Architected advisory.
 # Record the approval in ../deploy-manifest.yaml, then:
